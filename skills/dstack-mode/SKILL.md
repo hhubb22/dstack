@@ -26,7 +26,7 @@ description: >-
 - **Keep Modules Deep**（`../principle-keep-modules-deep/SKILL.md`）：设计或评审函数签名、类与包接口、API/CLI 契约、组件 Props，或怀疑拆分过细产生浅包装时。用“隐藏的复杂性 vs 接口成本”审视抽象深度，保证高频路径极简且不制造虚假抽象。
 - **Duplicate Before Abstract**（`../principle-duplicate-before-abstract/SKILL.md`）：准备抽公共函数、抽象基类或通用配置层时。在真实用法稳定前，优先接受少量重复。
 - **Isolate Volatile Policy**（`../principle-isolate-volatile-policy/SKILL.md`）：接入第三方 SDK、底层 I/O 或编写通用工具模块时。保持底层机制纯净，把易变业务逻辑留在外层薄封装之外。
-- **Decompose by Change**（`../principle-decompose-by-change/SKILL.md`）：拆分膨胀的文件或纠缠的模块、设计错误处理位置时。按独立变化边界隐藏棘手决策，错误处理收口到外层。
+- **Decompose by Change**（`../principle-decompose-by-change/SKILL.md`）：划分模块职责、拆分膨胀文件、排查信息泄漏或设计错误处理位置时。按知识封装与独立变化划界，避免时序分解，错误处理收口到外层。
 - **Delete and Rewrite**（`../principle-delete-and-rewrite/SKILL.md`）：淘汰旧行为，或同一问题连续补丁叠加导致复杂度失控时。优先删除与有边界重写，不留兼容包袱。
 
 **元原则（Meta）**

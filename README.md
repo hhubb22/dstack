@@ -39,7 +39,7 @@ dstack/
 | [`principle-keep-modules-deep`](skills/principle-keep-modules-deep/SKILL.md) | 设计 | 设计或评审函数签名、模块/API/CLI 接口与组件 Props，防范浅包装与虚假抽象 |
 | [`principle-duplicate-before-abstract`](skills/principle-duplicate-before-abstract/SKILL.md) | 设计 | 准备抽取公共函数、抽象接口或通用配置层前，控制过早抽象 |
 | [`principle-isolate-volatile-policy`](skills/principle-isolate-volatile-policy/SKILL.md) | 设计 | 接入第三方 SDK、外部 API、底层 I/O 或编写通用工具模块 |
-| [`principle-decompose-by-change`](skills/principle-decompose-by-change/SKILL.md) | 设计 | 拆分膨胀文件、梳理模块边界以及确定校验与错误处理位置 |
+| [`principle-decompose-by-change`](skills/principle-decompose-by-change/SKILL.md) | 设计 | 划分模块职责、拆分膨胀文件、消除信息泄漏与时序分解，及确定校验与错误处理位置 |
 | [`principle-delete-and-rewrite`](skills/principle-delete-and-rewrite/SKILL.md) | 设计 | 淘汰旧功能、清理兼容代码，或处理连续修补失控的模块 |
 | [`principle-encode-in-structure`](skills/principle-encode-in-structure/SKILL.md) | 元原则 | 决定将约束落到架构、类型、Lint、测试还是文档规则中 |
 
