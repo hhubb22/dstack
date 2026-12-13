@@ -12,6 +12,6 @@
   "suggestedPrompts": [
     "用 dstack-mode 规划并实现这个新功能，保持最简且易于删除",
     "用 deletion-audit 对当前项目做一次代码大扫除和减法审计",
-    "用 reflect 把这篇博客或这次踩坑沉淀成 dstack 的一条新原则"
+    "用 distill 从这篇博客或项目里提炼值得沉淀进 dstack 的原则"
   ]
 }

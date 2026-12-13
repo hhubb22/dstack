@@ -37,7 +37,8 @@ description: >-
 
 - 清理死代码、多余包装层或做减法重构 → `deletion-audit`
 - 连续修补越修越乱，评估是否推倒重写 → `rewrite-triage`
-- 从本次对话、踩坑或新读资料中提炼新原则、维护 dstack → `reflect`
+- 复盘刚结束的踩坑对话、修补或修剪 dstack → `reflect`
+- 从外部博客、书籍或开源项目吸收精华并沉淀新原则 → `distill`
 
 ## 任务剧本（Playbooks）
 
