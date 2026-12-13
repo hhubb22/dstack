@@ -22,6 +22,7 @@ description: >-
 
 **设计（Design）**
 
+- **Weigh Complexity**（`../principle-weigh-complexity/SKILL.md`）：评估代码或模块是否复杂、在多个方案间取舍、评审改动或决定是否重构时。以零上下文读者阻力为准，按危害与改动频次权衡复杂性。
 - **Duplicate Before Abstract**（`../principle-duplicate-before-abstract/SKILL.md`）：准备抽公共函数、抽象基类或通用配置层时。在真实用法稳定前，优先接受少量重复。
 - **Isolate Volatile Policy**（`../principle-isolate-volatile-policy/SKILL.md`）：接入第三方 SDK、底层 I/O 或编写通用工具模块时。保持底层机制纯净，把易变业务逻辑留在外层薄封装之外。
 - **Decompose by Change**（`../principle-decompose-by-change/SKILL.md`）：拆分膨胀的文件或纠缠的模块、设计错误处理位置时。按独立变化边界隐藏棘手决策，错误处理收口到外层。
