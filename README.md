@@ -24,7 +24,7 @@ dstack/
 
 | 剧本 | 用途 |
 | :--- | :--- |
-| [`feature.md`](skills/dstack-mode/playbooks/feature.md) | 新功能开发：确认影响面、对齐最小实现、检查边界隔离并做合入前复杂度自检 |
+| [`feature.md`](skills/dstack-mode/playbooks/feature.md) | 新功能开发：确认影响面、对比对齐方案、检查边界隔离并做合入前复杂度自检 |
 | [`refactor.md`](skills/dstack-mode/playbooks/refactor.md) | 结构重构：锁定行为锚点、明确复杂度目标、先减后加并单波迁移 |
 | [`bug-fix.md`](skills/dstack-mode/playbooks/bug-fix.md) | 缺陷排查与修复：先复现再定位根因，连续修复受阻时触发止损 |
 | [`authoring-a-skill.md`](skills/dstack-mode/playbooks/authoring-a-skill.md) | 技能维护：本仓库新增或修改原则、技能与剧本时的格式与索引规范 |
