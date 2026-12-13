@@ -1,6 +1,6 @@
 # dstack
 
-`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、6 条工程原则和 4 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
+`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 4 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
 
 ## 目录结构
 
@@ -36,6 +36,7 @@ dstack/
 | 原则 | 分类 | 适用场景 |
 | :--- | :--- | :--- |
 | [`principle-weigh-complexity`](skills/principle-weigh-complexity/SKILL.md) | 设计 | 评估代码或模块复杂度、比较设计方案、评审改动或决定是否重构 |
+| [`principle-keep-modules-deep`](skills/principle-keep-modules-deep/SKILL.md) | 设计 | 设计或评审函数签名、模块/API/CLI 接口与组件 Props，防范浅包装与虚假抽象 |
 | [`principle-duplicate-before-abstract`](skills/principle-duplicate-before-abstract/SKILL.md) | 设计 | 准备抽取公共函数、抽象接口或通用配置层前，控制过早抽象 |
 | [`principle-isolate-volatile-policy`](skills/principle-isolate-volatile-policy/SKILL.md) | 设计 | 接入第三方 SDK、外部 API、底层 I/O 或编写通用工具模块 |
 | [`principle-decompose-by-change`](skills/principle-decompose-by-change/SKILL.md) | 设计 | 拆分膨胀文件、梳理模块边界以及确定校验与错误处理位置 |
