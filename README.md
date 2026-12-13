@@ -1,44 +1,75 @@
 # dstack
 
-个人可生长的工程原则与 Agent 工作流插件（技能集合）。借鉴 `pstack` 的“单入口路由器 + 按需叶子原则 + 剧本 + 复盘闭环”骨架，以 tef《写易于删除的代码》为首批种子原则，随你的阅读与实战经验持续生长。
+`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、6 条工程原则和 4 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
 
 ## 目录结构
 
 ```text
 dstack/
-├── plugin.json                                     # 插件清单
-├── README.md                                       # 本说明（仅供人读）
+├── plugin.json                     # 插件元数据清单
+├── README.md                       # 项目说明
 └── skills/
-    ├── dstack-mode/                                # 总入口路由器
-    │   ├── SKILL.md                                # 原则索引 + 技能路由 + 剧本索引
-    │   └── playbooks/
-    │       ├── feature.md                          # 新功能开发剧本
-    │       ├── refactor.md                         # 结构重构剧本（零行为变化）
-    │       ├── bug-fix.md                          # 缺陷排查与止损剧本
-    │       └── authoring-a-skill.md                # 新增/修改技能的极简规范
-    ├── principle-duplicate-before-abstract/        # 原则：先重复，再抽象
-    ├── principle-isolate-volatile-policy/          # 原则：隔离稳定机制与易变策略
-    ├── principle-decompose-by-change/              # 原则：按变化边界拆分
-    ├── principle-delete-and-rewrite/               # 原则：减法优先，敢删敢重写
-    ├── principle-encode-in-structure/              # 元原则：能用代码约束就不写散文
-    ├── deletion-audit/                             # 原子技能：代码大扫除 / 减法审计
-    ├── rewrite-triage/                             # 原子技能：补丁失控止损与重写评估
-    ├── reflect/                                    # 原子技能：向内复盘踩坑与修剪维护
-    └── distill/                                    # 原子技能：向外精炼博客/书籍/项目沉淀原则
+    ├── dstack-mode/
+    │   ├── SKILL.md                # 总入口与索引路由
+    │   └── playbooks/*.md          # 按任务类型划分的执行剧本
+    ├── principle-*/SKILL.md        # 按需加载的工程原则
+    └── <skill>/SKILL.md            # 独立调用的专项技能
 ```
 
-## 日常怎么用
+## 内容清单
 
-- **常规干活**：直接说 `用 dstack-mode ...`（例如：“用 dstack-mode 帮我重构这个导出模块”）。Agent 会先看索引，只打开本次命中的那 1~2 条原则文件，并在回复末尾说明“哪条原则改变了哪个决策”。
-- **中途精准纠偏**：看 AI 写飘了，直接甩原则名或技能名即可：
-  - “用 `principle-duplicate-before-abstract` 审一下，这几个封装层是不是没必要？”
-  - “修了两轮越修越乱了，停下来跑一次 `rewrite-triage`。”
-  - “跑一下 `deletion-audit`，看看这块有哪些死代码和多余包装可以删。”
-- **持续积累自己的新原则**：
-  - 读到一篇好博客/书摘/开源项目：把内容发给 AI，说“用 `distill` 帮我拆解这篇，并看看有哪些值得沉淀进 `dstack` 的原则”。
-  - 刚踩完一个痛坑：说“用 `reflect` 复盘这次对话，看看有没有值得沉淀进 `dstack` 或该变成项目检查的教训”。
-  - 定期剪枝：每隔一两个月用 `reflect` 检视一次 `skills/principle-*`，删掉长期用不到或没真正改变过决策的原则。
+### 入口与任务剧本
 
-## 跨 Harness 移植
+- [`dstack-mode`](skills/dstack-mode/SKILL.md)：统一路由入口。定义通用协作纪律，并根据任务类型匹配剧本、按需加载原则或转入专项技能。
 
-本插件刻意不写任何单一工具专属的工具名或模型名。如果你同时使用 Claude Code、Cursor、Codex 或其他支持 `agentskills.io` 的工具，可以将整个 `dstack/skills/` 作为独立 Git 仓库管理，按需软链接或安装到对应工具的插件/技能目录（注意不要在同一工具会同时扫描的两个目录里重复安装）。
+| 剧本 | 用途 |
+| :--- | :--- |
+| [`feature.md`](skills/dstack-mode/playbooks/feature.md) | 新功能开发：确认影响面、对齐最小实现、检查边界隔离并做合入前复杂度自检 |
+| [`refactor.md`](skills/dstack-mode/playbooks/refactor.md) | 结构重构：锁定行为锚点、明确复杂度目标、先减后加并单波迁移 |
+| [`bug-fix.md`](skills/dstack-mode/playbooks/bug-fix.md) | 缺陷排查与修复：先复现再定位根因，连续修复受阻时触发止损 |
+| [`authoring-a-skill.md`](skills/dstack-mode/playbooks/authoring-a-skill.md) | 技能维护：本仓库新增或修改原则、技能与剧本时的格式与索引规范 |
+
+### 工程原则
+
+原则文件不默认全量加载，由 `dstack-mode` 在命中对应场景时按需读取，也可在对话中单独点名调用。
+
+| 原则 | 分类 | 适用场景 |
+| :--- | :--- | :--- |
+| [`principle-weigh-complexity`](skills/principle-weigh-complexity/SKILL.md) | 设计 | 评估代码或模块复杂度、比较设计方案、评审改动或决定是否重构 |
+| [`principle-duplicate-before-abstract`](skills/principle-duplicate-before-abstract/SKILL.md) | 设计 | 准备抽取公共函数、抽象接口或通用配置层前，控制过早抽象 |
+| [`principle-isolate-volatile-policy`](skills/principle-isolate-volatile-policy/SKILL.md) | 设计 | 接入第三方 SDK、外部 API、底层 I/O 或编写通用工具模块 |
+| [`principle-decompose-by-change`](skills/principle-decompose-by-change/SKILL.md) | 设计 | 拆分膨胀文件、梳理模块边界以及确定校验与错误处理位置 |
+| [`principle-delete-and-rewrite`](skills/principle-delete-and-rewrite/SKILL.md) | 设计 | 淘汰旧功能、清理兼容代码，或处理连续修补失控的模块 |
+| [`principle-encode-in-structure`](skills/principle-encode-in-structure/SKILL.md) | 元原则 | 决定将约束落到架构、类型、Lint、测试还是文档规则中 |
+
+### 专项技能
+
+| 技能 | 用途 |
+| :--- | :--- |
+| [`deletion-audit`](skills/deletion-audit/SKILL.md) | 扫描指定代码库或模块中的死代码、冗余包装层与边界泄漏，输出分级清单并经确认后分批删除 |
+| [`rewrite-triage`](skills/rewrite-triage/SKILL.md) | 对连续修补失控的代码检验隐含前提、剥离历史包袱、划定最小重写边界并评估重写方案 |
+| [`reflect`](skills/reflect/SKILL.md) | 复盘会话中的反复纠正与失误，输出项目代码检查建议或 `dstack` 规则修订提案 |
+| [`distill`](skills/distill/SKILL.md) | 拆解外部文章、书籍或开源项目，对照现有索引输出原则新增、合并或舍弃提案 |
+
+## 安装与使用
+
+### 安装
+
+仓库根目录即为标准插件目录（包含 `plugin.json` 与 `skills/`）：
+
+- **插件方式**：将仓库克隆至目标工具的插件目录，例如：
+
+  ```bash
+  git clone https://github.com/hhubb22/dstack.git <plugins-dir>/dstack
+  ```
+
+- **单技能方式**：在仅支持 `SKILL.md` 目录扫描的工具中，可将 `skills/` 下的子目录链接或复制至对应技能目录。同一技能不要同时出现在多个会被扫描的路径中，以免重复加载。
+
+### 使用
+
+- **常规任务**：在指令中显式指定使用 `dstack-mode`（例如：“使用 `dstack-mode` 规划并实现该功能”）。代理会先读取总入口索引，再按需加载对应剧本与命中的原则文件。
+- **专项调用**：可直接按名称触发任意单条原则或专项技能，例如使用 `deletion-audit` 审计冗余代码、使用 `rewrite-triage` 评估重写、使用 `reflect` 复盘会话，或使用 `distill` 整理外部资料。
+
+### 维护
+
+新增、修改或删除技能与原则时，遵循 [`authoring-a-skill.md`](skills/dstack-mode/playbooks/authoring-a-skill.md)，并同步更新 [`skills/dstack-mode/SKILL.md`](skills/dstack-mode/SKILL.md) 索引表与本文件。
