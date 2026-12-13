@@ -1,0 +1,17 @@
+{
+  "name": "dstack",
+  "displayName": "dstack",
+  "version": "0.1.0",
+  "description": "个人可生长的工程原则与 Agent 工作流技能栈：以“易于删除”为核心起点，沉淀决策原则、任务剧本与复盘机制，持续对抗过度设计与代码腐化。",
+  "author": {
+    "name": "Asa",
+    "url": "https://github.com/hhubb22"
+  },
+  "homepage": "https://github.com/hhubb22/dstack",
+  "repository": "https://github.com/hhubb22/dstack",
+  "suggestedPrompts": [
+    "用 dstack-mode 规划并实现这个新功能，保持最简且易于删除",
+    "用 deletion-audit 对当前项目做一次代码大扫除和减法审计",
+    "用 reflect 把这篇博客或这次踩坑沉淀成 dstack 的一条新原则"
+  ]
+}
