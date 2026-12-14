@@ -1,6 +1,6 @@
 # dstack
 
-`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 4 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
+`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 5 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
 
 ## 目录结构
 
@@ -13,7 +13,7 @@ dstack/
     │   ├── SKILL.md                # 总入口与索引路由
     │   └── playbooks/*.md          # 按任务类型划分的执行剧本
     ├── principle-*/SKILL.md        # 按需加载的工程原则
-    └── <skill>/SKILL.md            # 独立调用的专项技能
+    └── <skill>/                    # 独立调用的专项技能（SKILL.md 及配套资料/脚本）
 ```
 
 ## 内容清单
@@ -51,6 +51,7 @@ dstack/
 | [`rewrite-triage`](skills/rewrite-triage/SKILL.md) | 对连续修补失控的代码检验隐含前提、剥离历史包袱、划定最小重写边界并评估重写方案 |
 | [`reflect`](skills/reflect/SKILL.md) | 复盘会话中的反复纠正与失误，输出项目代码检查建议或 `dstack` 规则修订提案 |
 | [`distill`](skills/distill/SKILL.md) | 拆解外部文章、书籍或开源项目，对照现有索引输出原则新增、合并或舍弃提案 |
+| [`picos`](skills/picos/SKILL.md) | 操作和排障 PICOS/Pica8 交换机，涵盖设备查询、配置变更、故障取证、模板只读检索与交换机 bug 定位 |
 
 ## 安装与使用
 
@@ -69,7 +70,7 @@ dstack/
 ### 使用
 
 - **常规任务**：在指令中显式指定使用 `dstack-mode`（例如：“使用 `dstack-mode` 规划并实现该功能”）。代理会先读取总入口索引，再按需加载对应剧本与命中的原则文件。
-- **专项调用**：可直接按名称触发任意单条原则或专项技能，例如使用 `deletion-audit` 审计冗余代码、使用 `rewrite-triage` 评估重写、使用 `reflect` 复盘会话，或使用 `distill` 整理外部资料。
+- **专项调用**：可直接按名称触发任意单条原则或专项技能，例如使用 `deletion-audit` 审计冗余代码、使用 `rewrite-triage` 评估重写、使用 `reflect` 复盘会话、使用 `distill` 整理外部资料，或使用 `picos` 操作与排障 PICOS/Pica8 交换机。
 
 ### 维护
 
