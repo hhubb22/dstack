@@ -1,6 +1,6 @@
 # dstack
 
-`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 9 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
+`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 8 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
 
 ## 目录结构
 
@@ -24,7 +24,7 @@ dstack/
 
 | 剧本 | 用途 |
 | :--- | :--- |
-| [`feature.md`](skills/dstack-mode/playbooks/feature.md) | 新功能开发：确认影响面、对比对齐方案、检查边界隔离并做合入前复杂度自检 |
+| [`feature.md`](skills/dstack-mode/playbooks/feature.md) | 新功能开发，明确验收行为和设计取舍 |
 | [`refactor.md`](skills/dstack-mode/playbooks/refactor.md) | 结构重构：锁定行为锚点、明确复杂度目标、先减后加并单波迁移 |
 | [`bug-fix.md`](skills/dstack-mode/playbooks/bug-fix.md) | 缺陷排查与修复：先复现再定位根因，连续修复受阻时触发止损 |
 | [`authoring-a-skill.md`](skills/dstack-mode/playbooks/authoring-a-skill.md) | 技能维护：本仓库新增或修改原则、技能与剧本时的格式与索引规范 |
@@ -49,7 +49,6 @@ dstack/
 | :--- | :--- |
 | [`design`](skills/design/SKILL.md) | 明确验收行为、技术方案与必要的 ADR |
 | [`property-catalog`](skills/property-catalog/SKILL.md) | 发现、定义、扩展或复核系统性质及其证据 |
-| [`implement`](skills/implement/SKILL.md) | 核对现状，编写测试，实现功能、修复缺陷或重构 |
 | [`verify`](skills/verify/SKILL.md) | 验收行为与架构，检查文档之间及文档与代码的一致性 |
 | [`deletion-audit`](skills/deletion-audit/SKILL.md) | 扫描指定代码库或模块中的死代码、冗余包装层与边界泄漏，输出分级清单并经确认后分批删除 |
 | [`rewrite-triage`](skills/rewrite-triage/SKILL.md) | 对连续修补失控的代码检验隐含前提、剥离历史包袱、划定最小重写边界并评估重写方案 |
@@ -57,24 +56,17 @@ dstack/
 | [`distill`](skills/distill/SKILL.md) | 拆解外部文章、书籍或开源项目，对照现有索引输出原则新增、合并或舍弃提案 |
 | [`picos`](skills/picos/SKILL.md) | 操作和排障 PICOS/Pica8 交换机，涵盖设备查询、配置变更、故障取证、模板只读检索与交换机 bug 定位 |
 
-## 按风险选择开发步骤
+## 剧本与技能的分工
 
-由 dstack-mode 按任务自动选择，单独调用时只做请求的部分。
+开发顺序、触发条件和完成标准由上表中的剧本统一规定。入口按任务选剧本，专项技能提供可独立使用的方法。验证相关的 PBT、场景构造与反例重放见[测试方法](skills/verify/references/testing.md)。
 
-| 场景 | 步骤 |
-|---|---|
-| 小功能、修复、重构 | implement → verify |
-| 复杂功能 | design → implement → verify |
-| 涉及核心状态机、分布式保证的新功能 | design → property-catalog → implement → verify |
-| 单独盘点性质或审查改动 | property-catalog 或 verify |
-
-开发前按任务范围核对相关文档和现状。交付前从改动反查说明、规格、决策、测试和架构约束。行为与文档分别判断。例如重命名 CLI 参数后，测试可能通过，README 的旧命令仍会误导使用者。已批准的规格与实现冲突时，先查偏差来源，保留原始判据。
+行为与文档分别判断。例如重命名 CLI 参数后，测试可能通过，README 的旧命令仍会误导使用者。已批准的规格与实现冲突时，先查偏差来源，保留原始判据。
 
 沿用已有文档布局。需要留档的新项目用 `docs/specs/` 合写需求和设计，`docs/decisions/` 存长期决策，`docs/properties/` 存性质目录与证据。按需创建，通过行为编号、ADR 和性质 slug 关联。小改动无需补齐文档。首次盘点可做完整调查，日常变更只追踪受影响的保证。
 
 例如“检查任务完成事件重放会不会重复通知”，可以直接从 [性质示例](skills/property-catalog/references/example.md) 开始。先确认通知的计数位置，再构造提交后重放的历史。验收时单独报告触发次数与断言结果。
 
-设计参考 [Warp 的规格工作流](https://github.com/warpdotdev/common-skills/tree/main/.agents/skills)、[Antithesis Research](https://github.com/antithesishq/antithesis-skills/tree/HEAD/antithesis-research) 和 [Antithesis Plugin](https://github.com/antithesishq/antithesis-plugin)。本地编目与测试设计可独立使用。实际运行平台任务时再核对项目集成和所需权限。
+设计参考 [pstack 的任务剧本](https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode/playbooks)、[Warp 的规格工作流](https://github.com/warpdotdev/common-skills/tree/main/.agents/skills)、[Antithesis Research](https://github.com/antithesishq/antithesis-skills/tree/HEAD/antithesis-research) 和 [Antithesis Plugin](https://github.com/antithesishq/antithesis-plugin)。本地编目与测试设计可独立使用。实际运行平台任务时再核对项目集成和所需权限。
 
 ## 安装与使用
 

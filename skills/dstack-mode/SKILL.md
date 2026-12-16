@@ -35,26 +35,19 @@ description: >-
 
 ## 原子技能路由（Skills）
 
-遇到对应专项需求时，读取 `../<name>/SKILL.md` 并执行：
+按剧本触发或单独点名时读取 `../<name>/SKILL.md`。单独调用只完成请求范围。
 
 - 明确验收行为、技术方案与必要的 ADR → `design`
 - 发现、定义、扩展或复核系统性质及其证据 → `property-catalog`
-- 核对现状，编写测试，实现功能、修复缺陷或重构 → `implement`
 - 验收行为与架构，检查文档之间及文档与代码的一致性 → `verify`
 - 清理死代码、多余包装层或做减法重构 → `deletion-audit`
 - 连续修补越修越乱，评估是否推倒重写 → `rewrite-triage`
 - 复盘刚结束的踩坑对话、修补或修剪 dstack → `reflect`
 - 从外部博客、书籍或开源项目吸收精华并沉淀新原则 → `distill`
 
-## 日常开发
-
-按剧本自动选择步骤。小功能、修复和重构用 `implement` → `verify`。需求有歧义或跨模块设计先用 `design`。核心状态机或分布式保证有变化时，在实现前用 `property-catalog`。仅设计、研究或审查时止于请求范围。
-
-动手前在 design 或 implement 核对相关文档与现状，同一范围只查一次。交付前由 verify 从实际改动反查文档，即使没有规格也检查相关说明与示例。
-
 ## 任务剧本（Playbooks）
 
-按当前任务类型打开 `playbooks/<name>.md` 执行；任务过大或无法直接归类时，先拆分阶段并明确每阶段的验证方式再推进：
+开发任务按类型选一份剧本，由它规定步骤、分支与完成条件。按文件名打开 `playbooks/<name>.md`；任务过大或无法直接归类时，先拆分阶段并明确每阶段的验证方式再推进：
 
 - 新功能开发 → `playbooks/feature.md`
 - 结构重构（零行为变化） → `playbooks/refactor.md`
