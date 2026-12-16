@@ -37,15 +37,20 @@ description: >-
 
 遇到对应专项需求时，读取 `../<name>/SKILL.md` 并执行：
 
-- 重要功能需求不清时，定义可验收的编号行为 → `write-product-spec`
-- 跨模块或接口设计时，记录实现取舍和必要的 ADR → `write-tech-spec`
-- 盘点系统保证或变更触及关键性质时，调查证据、反例和遗漏 → `property-catalog`
-- 需要可重复验证时，把行为、性质或反例转成可执行检查 → `build-workload`
-- 交付或审查时，逐项比对规格与执行证据 → `verify-changes`
+- 明确验收行为、技术方案与必要的 ADR → `design`
+- 发现、定义、扩展或复核系统性质及其证据 → `property-catalog`
+- 核对现状，编写测试，实现功能、修复缺陷或重构 → `implement`
+- 验收行为与架构，检查文档之间及文档与代码的一致性 → `verify`
 - 清理死代码、多余包装层或做减法重构 → `deletion-audit`
 - 连续修补越修越乱，评估是否推倒重写 → `rewrite-triage`
 - 复盘刚结束的踩坑对话、修补或修剪 dstack → `reflect`
 - 从外部博客、书籍或开源项目吸收精华并沉淀新原则 → `distill`
+
+## 日常开发
+
+按剧本自动选择步骤。小功能、修复和重构用 `implement` → `verify`。需求有歧义或跨模块设计先用 `design`。核心状态机或分布式保证有变化时，在实现前用 `property-catalog`。仅设计、研究或审查时止于请求范围。
+
+动手前在 design 或 implement 核对相关文档与现状，同一范围只查一次。交付前由 verify 从实际改动反查文档，即使没有规格也检查相关说明与示例。
 
 ## 任务剧本（Playbooks）
 

@@ -1,6 +1,6 @@
 # dstack
 
-`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 10 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
+`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 9 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
 
 ## 目录结构
 
@@ -47,11 +47,10 @@ dstack/
 
 | 技能 | 用途 |
 | :--- | :--- |
-| [`write-product-spec`](skills/write-product-spec/SKILL.md) | 重要功能需求不清时，定义可验收的编号行为 |
-| [`write-tech-spec`](skills/write-tech-spec/SKILL.md) | 跨模块或接口设计时，记录实现取舍和必要的 ADR |
-| [`property-catalog`](skills/property-catalog/SKILL.md) | 盘点系统保证或变更触及关键性质时，调查证据、反例和遗漏 |
-| [`build-workload`](skills/build-workload/SKILL.md) | 需要可重复验证时，把行为、性质或反例转成可执行检查 |
-| [`verify-changes`](skills/verify-changes/SKILL.md) | 交付或审查时，逐项比对规格与执行证据 |
+| [`design`](skills/design/SKILL.md) | 明确验收行为、技术方案与必要的 ADR |
+| [`property-catalog`](skills/property-catalog/SKILL.md) | 发现、定义、扩展或复核系统性质及其证据 |
+| [`implement`](skills/implement/SKILL.md) | 核对现状，编写测试，实现功能、修复缺陷或重构 |
+| [`verify`](skills/verify/SKILL.md) | 验收行为与架构，检查文档之间及文档与代码的一致性 |
 | [`deletion-audit`](skills/deletion-audit/SKILL.md) | 扫描指定代码库或模块中的死代码、冗余包装层与边界泄漏，输出分级清单并经确认后分批删除 |
 | [`rewrite-triage`](skills/rewrite-triage/SKILL.md) | 对连续修补失控的代码检验隐含前提、剥离历史包袱、划定最小重写边界并评估重写方案 |
 | [`reflect`](skills/reflect/SKILL.md) | 复盘会话中的反复纠正与失误，输出项目代码检查建议或 `dstack` 规则修订提案 |
@@ -60,9 +59,18 @@ dstack/
 
 ## 按风险选择开发步骤
 
-明确的小改动直接用验收例和现有测试。重要功能先写 PRODUCT.md 说明行为，再用 TECH.md 记录实现与验证计划。长期影响其他功能的决策才单列 ADR。已有文档沿用原位置和编号。
+由 dstack-mode 按任务自动选择，单独调用时只做请求的部分。
 
-涉及并发、恢复、持久化或反复出现的缺陷时，用 property-catalog 研究受影响的保证。新系统可以先从规格定义性质，已有系统可以直接从事故或代码入手。首次系统盘点才默认展开全部调查。每条性质用稳定 slug 连接证据和检查。架构限制优先交给类型或 Redd，行为按需选择 PBT、集成或端到端测试。测试先行时先用反例验证检查有效，再实现并复跑。
+| 场景 | 步骤 |
+|---|---|
+| 小功能、修复、重构 | implement → verify |
+| 复杂功能 | design → implement → verify |
+| 涉及核心状态机、分布式保证的新功能 | design → property-catalog → implement → verify |
+| 单独盘点性质或审查改动 | property-catalog 或 verify |
+
+开发前按任务范围核对相关文档和现状。交付前从改动反查说明、规格、决策、测试和架构约束。行为与文档分别判断。例如重命名 CLI 参数后，测试可能通过，README 的旧命令仍会误导使用者。已批准的规格与实现冲突时，先查偏差来源，保留原始判据。
+
+沿用已有文档布局。需要留档的新项目用 `docs/specs/` 合写需求和设计，`docs/decisions/` 存长期决策，`docs/properties/` 存性质目录与证据。按需创建，通过行为编号、ADR 和性质 slug 关联。小改动无需补齐文档。首次盘点可做完整调查，日常变更只追踪受影响的保证。
 
 例如“检查任务完成事件重放会不会重复通知”，可以直接从 [性质示例](skills/property-catalog/references/example.md) 开始。先确认通知的计数位置，再构造提交后重放的历史。验收时单独报告触发次数与断言结果。
 
