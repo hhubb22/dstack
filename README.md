@@ -1,6 +1,6 @@
 # dstack
 
-`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 5 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
+`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 10 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
 
 ## 目录结构
 
@@ -47,11 +47,26 @@ dstack/
 
 | 技能 | 用途 |
 | :--- | :--- |
+| [`write-product-spec`](skills/write-product-spec/SKILL.md) | 重要功能需求不清时，定义可验收的编号行为 |
+| [`write-tech-spec`](skills/write-tech-spec/SKILL.md) | 跨模块或接口设计时，记录实现取舍和必要的 ADR |
+| [`property-catalog`](skills/property-catalog/SKILL.md) | 盘点系统保证或变更触及关键性质时，调查证据、反例和遗漏 |
+| [`build-workload`](skills/build-workload/SKILL.md) | 需要可重复验证时，把行为、性质或反例转成可执行检查 |
+| [`verify-changes`](skills/verify-changes/SKILL.md) | 交付或审查时，逐项比对规格与执行证据 |
 | [`deletion-audit`](skills/deletion-audit/SKILL.md) | 扫描指定代码库或模块中的死代码、冗余包装层与边界泄漏，输出分级清单并经确认后分批删除 |
 | [`rewrite-triage`](skills/rewrite-triage/SKILL.md) | 对连续修补失控的代码检验隐含前提、剥离历史包袱、划定最小重写边界并评估重写方案 |
 | [`reflect`](skills/reflect/SKILL.md) | 复盘会话中的反复纠正与失误，输出项目代码检查建议或 `dstack` 规则修订提案 |
 | [`distill`](skills/distill/SKILL.md) | 拆解外部文章、书籍或开源项目，对照现有索引输出原则新增、合并或舍弃提案 |
 | [`picos`](skills/picos/SKILL.md) | 操作和排障 PICOS/Pica8 交换机，涵盖设备查询、配置变更、故障取证、模板只读检索与交换机 bug 定位 |
+
+## 按风险选择开发步骤
+
+明确的小改动直接用验收例和现有测试。重要功能先写 PRODUCT.md 说明行为，再用 TECH.md 记录实现与验证计划。长期影响其他功能的决策才单列 ADR。已有文档沿用原位置和编号。
+
+涉及并发、恢复、持久化或反复出现的缺陷时，用 property-catalog 研究受影响的保证。新系统可以先从规格定义性质，已有系统可以直接从事故或代码入手。首次系统盘点才默认展开全部调查。每条性质用稳定 slug 连接证据和检查。架构限制优先交给类型或 Redd，行为按需选择 PBT、集成或端到端测试。测试先行时先用反例验证检查有效，再实现并复跑。
+
+例如“检查任务完成事件重放会不会重复通知”，可以直接从 [性质示例](skills/property-catalog/references/example.md) 开始。先确认通知的计数位置，再构造提交后重放的历史。验收时单独报告触发次数与断言结果。
+
+设计参考 [Warp 的规格工作流](https://github.com/warpdotdev/common-skills/tree/main/.agents/skills)、[Antithesis Research](https://github.com/antithesishq/antithesis-skills/tree/HEAD/antithesis-research) 和 [Antithesis Plugin](https://github.com/antithesishq/antithesis-plugin)。本地编目与测试设计可独立使用。实际运行平台任务时再核对项目集成和所需权限。
 
 ## 安装与使用
 

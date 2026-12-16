@@ -37,6 +37,11 @@ description: >-
 
 遇到对应专项需求时，读取 `../<name>/SKILL.md` 并执行：
 
+- 重要功能需求不清时，定义可验收的编号行为 → `write-product-spec`
+- 跨模块或接口设计时，记录实现取舍和必要的 ADR → `write-tech-spec`
+- 盘点系统保证或变更触及关键性质时，调查证据、反例和遗漏 → `property-catalog`
+- 需要可重复验证时，把行为、性质或反例转成可执行检查 → `build-workload`
+- 交付或审查时，逐项比对规格与执行证据 → `verify-changes`
 - 清理死代码、多余包装层或做减法重构 → `deletion-audit`
 - 连续修补越修越乱，评估是否推倒重写 → `rewrite-triage`
 - 复盘刚结束的踩坑对话、修补或修剪 dstack → `reflect`
