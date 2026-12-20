@@ -37,8 +37,9 @@ description: >-
 
 按剧本触发或单独点名时读取 `../<name>/SKILL.md`。单独调用只完成请求范围。
 
-- 明确验收行为、技术方案与必要的 ADR → `design`
+- 明确验收行为、接口契约、技术方案与必要的 ADR → `design`
 - 发现、定义、扩展或复核系统性质及其证据 → `property-catalog`
+- 设计、编写或审查测试，选择用例、生成器和判据 → `test-design`
 - 验收行为与架构，检查文档之间及文档与代码的一致性 → `verify`
 - 清理死代码、多余包装层或做减法重构 → `deletion-audit`
 - 连续修补越修越乱，评估是否推倒重写 → `rewrite-triage`

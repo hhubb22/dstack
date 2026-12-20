@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dstack",
   "displayName": "dstack",
-  "version": "0.1.1",
+  "version": "0.3.0",
   "description": "面向编码代理的工程原则与工作流技能集合，包含统一路由入口、工程原则、任务剧本与专项技能。",
   "author": {
     "name": "Asa",
