@@ -37,7 +37,8 @@ description: >-
 
 按剧本触发或单独点名时读取 `../<name>/SKILL.md`。单独调用只完成请求范围。
 
-- 澄清用户目标、业务规则或局部预期分歧 → `requirements`
+- 澄清用户任务、领域规则和质量期望，评审需求 → `requirements`
+- 用原型或实验消除影响取舍的交互或技术疑问 → `prototype`
 - 明确验收行为、接口契约、技术方案与必要的 ADR → `design`
 - 发现、定义、扩展或复核系统性质及其证据 → `property-catalog`
 - 设计、编写或审查测试，选择用例、生成器和判据 → `test-design`
