@@ -56,4 +56,4 @@ description: >-
 - 新功能开发 → `playbooks/feature.md`
 - 结构重构（零行为变化） → `playbooks/refactor.md`
 - 缺陷排查与修复 → `playbooks/bug-fix.md`
-- 新增或修改 dstack 技能/原则 → `playbooks/authoring-a-skill.md`
+- 维护 dstack 技能、原则或剧本时，按行为选开发剧本，编辑时另读 → `playbooks/authoring-a-skill.md`
