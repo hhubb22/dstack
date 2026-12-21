@@ -1,7 +1,7 @@
 ---
 name: dstack-mode
 description: >-
-  dstack 个人工程工作流总入口与路由器。按任务类型匹配剧本，按需索引并加载个人工程原则与原子技能，保持代码简洁、低耦合、易于删除。当用户要求以 dstack 风格工作、规划功能、重构、排查复杂问题或统筹使用 dstack 技能时使用。
+  dstack 个人工程工作流总入口与路由器。按任务类型匹配剧本，按需索引并加载个人工程原则与原子技能，保持代码简洁、低耦合、易于删除。当用户要求以 dstack 风格工作、澄清模糊诉求、规划功能、重构、排查复杂问题或统筹使用 dstack 技能时使用。
 ---
 
 # dstack-mode
@@ -37,6 +37,7 @@ description: >-
 
 按剧本触发或单独点名时读取 `../<name>/SKILL.md`。单独调用只完成请求范围。
 
+- 澄清用户目标、业务规则或局部预期分歧 → `requirements`
 - 明确验收行为、接口契约、技术方案与必要的 ADR → `design`
 - 发现、定义、扩展或复核系统性质及其证据 → `property-catalog`
 - 设计、编写或审查测试，选择用例、生成器和判据 → `test-design`
@@ -48,8 +49,9 @@ description: >-
 
 ## 任务剧本（Playbooks）
 
-开发任务按类型选一份剧本，由它规定步骤、分支与完成条件。按文件名打开 `playbooks/<name>.md`；任务过大或无法直接归类时，先拆分阶段并明确每阶段的验证方式再推进：
+按任务打开对应剧本。仅技术方案未定时沿用开发剧本，按需调用 `design`。大任务按可验证的结果分段。
 
+- 目标、范围或成功条件不清，影响任务方向 → `playbooks/discovery.md`
 - 新功能开发 → `playbooks/feature.md`
 - 结构重构（零行为变化） → `playbooks/refactor.md`
 - 缺陷排查与修复 → `playbooks/bug-fix.md`

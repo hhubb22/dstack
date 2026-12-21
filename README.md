@@ -1,6 +1,6 @@
 # dstack
 
-`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、4 份任务剧本、7 条工程原则和 9 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
+`dstack` 是一个面向编码代理的插件与技能集合，目前包含 1 个统一路由入口、5 份任务剧本、7 条工程原则和 10 个专项技能。所有规则均以标准 Markdown 与 `SKILL.md` 形式维护，不绑定特定工具或模型。
 
 ## 目录结构
 
@@ -24,6 +24,7 @@ dstack/
 
 | 剧本 | 用途 |
 | :--- | :--- |
+| [`discovery.md`](skills/dstack-mode/playbooks/discovery.md) | 目标或范围不清时探索需求，确定下一步或结束探索 |
 | [`feature.md`](skills/dstack-mode/playbooks/feature.md) | 新功能开发，明确验收行为和设计取舍 |
 | [`refactor.md`](skills/dstack-mode/playbooks/refactor.md) | 结构重构：锁定行为锚点、明确复杂度目标、先减后加并单波迁移 |
 | [`bug-fix.md`](skills/dstack-mode/playbooks/bug-fix.md) | 缺陷排查与修复：先复现再定位根因，连续修复受阻时触发止损 |
@@ -47,6 +48,7 @@ dstack/
 
 | 技能 | 用途 |
 | :--- | :--- |
+| [`requirements`](skills/requirements/SKILL.md) | 调查需求来源，澄清用户任务、领域规则和成功条件 |
 | [`design`](skills/design/SKILL.md) | 明确验收行为、接口契约、技术方案与必要的 ADR |
 | [`property-catalog`](skills/property-catalog/SKILL.md) | 发现、定义、扩展或复核系统性质及其证据 |
 | [`test-design`](skills/test-design/SKILL.md) | 从规格推导用例与判据，设计 PBT，审查分支与变异漏检 |
@@ -59,7 +61,7 @@ dstack/
 
 ## 剧本与技能的分工
 
-开发顺序、触发条件和完成标准由上表中的剧本统一规定。入口按任务选剧本，专项技能提供可独立使用的方法。`property-catalog` 定义系统保证，`test-design` 构造能揭露违例的测试，`verify` 核对执行证据与文档。
+开发顺序、触发条件和完成标准由上表中的剧本统一规定。入口按任务选剧本，专项技能提供可独立使用的方法。例如“支持跨设备接力”先用 Discovery 区分远程操作与执行迁移。局部业务分歧直接用 `requirements`，目标明确后由 `design` 定义契约与技术方案。`property-catalog` 定义系统保证，`test-design` 构造能揭露违例的测试，`verify` 核对执行证据与文档。
 
 行为与文档分别判断。例如重命名 CLI 参数后，测试可能通过，README 的旧命令仍会误导使用者。已批准的规格与实现冲突时，先查偏差来源，保留原始判据。
 
