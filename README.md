@@ -94,3 +94,5 @@ dstack/
 ### 维护
 
 新增、修改或删除技能与原则时，遵循 [`authoring-a-skill.md`](skills/dstack-mode/playbooks/authoring-a-skill.md)，并同步更新 [`skills/dstack-mode/SKILL.md`](skills/dstack-mode/SKILL.md) 索引表与本文件。
+
+修改需求调查方式时，用 [Discovery 行为评估](evals/discovery/README.md) 对比新旧版本。
