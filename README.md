@@ -26,7 +26,7 @@ dstack/
 | :--- | :--- |
 | [`discovery.md`](skills/dstack-mode/playbooks/discovery.md) | 目标或范围不清时探索需求，确定下一步或结束探索 |
 | [`feature.md`](skills/dstack-mode/playbooks/feature.md) | 新功能开发，明确验收行为和设计取舍 |
-| [`refactor.md`](skills/dstack-mode/playbooks/refactor.md) | 结构重构：锁定行为锚点、明确复杂度目标、先减后加并单波迁移 |
+| [`refactor.md`](skills/dstack-mode/playbooks/refactor.md) | 结构重构：明确修改阻力，小步保持行为，按需诊断[代码坏味道](skills/dstack-mode/references/code-smells.md)，验证整体设计收益 |
 | [`bug-fix.md`](skills/dstack-mode/playbooks/bug-fix.md) | 缺陷排查与修复：先复现再定位根因，连续修复受阻时触发止损 |
 | [`authoring-a-skill.md`](skills/dstack-mode/playbooks/authoring-a-skill.md) | 技能维护：本仓库新增或修改原则、技能与剧本时的格式与索引规范 |
 
