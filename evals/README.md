@@ -8,3 +8,5 @@
 [Discovery 回放](discovery/README.md) 给出分组、追问和判据示例。
 
 [既有系统与跨组件行为](evolution/README.md) 包含开发样本和保留样本。
+
+[隐藏背景访谈](interviews/README.md) 按实际提问释放信息，分别评估提问与判断。
