@@ -10,3 +10,5 @@
 [既有系统与跨组件行为](evolution/README.md) 包含开发样本和保留样本。
 
 [隐藏背景访谈](interviews/README.md) 按实际提问释放信息，分别评估提问与判断。
+
+[时序与观测](timing/README.md) 分开检查通用需求、跨领域迁移和设备取证。
