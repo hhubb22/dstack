@@ -41,7 +41,7 @@ description: >-
 - 用原型或实验消除影响取舍的交互或技术疑问 → `prototype`
 - 明确验收行为、接口契约、技术方案与必要的 ADR → `design`
 - 发现、定义、扩展或复核系统性质及其证据 → `property-catalog`
-- 设计、编写或审查测试，选择用例、生成器和判据 → `test-design`
+- 设计、编写或审查测试，选择用例、故障组合、生成器和判据 → `test-design`
 - 验收行为与架构，检查文档之间及文档与代码的一致性 → `verify`
 - 清理死代码、多余包装层或做减法重构 → `deletion-audit`
 - 连续修补越修越乱，评估是否推倒重写 → `rewrite-triage`
