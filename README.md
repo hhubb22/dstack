@@ -93,4 +93,4 @@ dstack/
 
 ### 维护
 
-按 [仓库维护说明](AGENTS.md) 使用 dstack 自身开发和验证变更。参见 [行为评估](evals/README.md)。
+按 [仓库维护说明](AGENTS.md) 使用 dstack 自身开发和验证变更。
